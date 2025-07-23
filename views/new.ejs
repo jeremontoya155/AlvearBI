@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agregar Nuevo PowerBI</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8fffe 0%, #e8f5e8 50%, #d4edda 100%);
+            font-family: 'Inter', sans-serif;
+            color: #2d5a4a;
+            padding: 20px 0;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(40, 167, 69, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(40, 167, 69, 0.1);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #2d5a4a 0%, #1e7e34 50%, #28a745 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(20px, -20px) rotate(180deg); }
+        }
+
+        .form-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .form-header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-body {
+            padding: 40px;
+            background: linear-gradient(135deg, #fafffe 0%, #f8fff8 100%);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            flex: 1;
+        }
+
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2d5a4a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .form-control {
+            border: 2px solid #e8f5e8;
+            border-radius: 16px;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(40, 167, 69, 0.05);
+            width: 100%;
+        }
+
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 4px rgba(40, 167, 69, 0.1);
+            outline: none;
+            background: #fafffe;
+            transform: translateY(-2px);
+        }
+
+        .form-control.textarea-large {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #20c997, #17a2b8);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(40, 167, 69, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon .form-control {
+            padding-left: 50px;
+        }
+
+        .input-icon::before {
+            content: attr(data-icon);
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #28a745;
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            z-index: 2;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(40, 167, 69, 0.03);
+            border-radius: 16px;
+            border: 1px solid rgba(40, 167, 69, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d5a4a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-body {
+                padding: 30px 20px;
+            }
+            
+            .form-header {
+                padding: 30px 20px;
+            }
+            
+            .form-header h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .main-container {
+                margin: 20px auto;
+                padding: 10px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/banner', { showBackButton: true, loggedIn: true }) %> 
+    
+    <div class="main-container">
+        <div class="form-container fade-in">
+            <div class="form-header">
+                <h1>
+                    <i class="fas fa-plus-circle"></i>
+                    Agregar Nuevo PowerBI
+                </h1>
+                <p class="subtitle">Crear un nuevo reporte en el dashboard</p>
+            </div>
+            
+            <div class="form-body">
+                <form action="/new" method="POST">
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-info-circle"></i>
+                            Información Básica
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="categoria">
+                                    <i class="fas fa-tag"></i>
+                                    Categoría:
+                                </label>
+                                <input type="text" 
+                                       id="categoria" 
+                                       name="categoria" 
+                                       class="form-control" 
+                                       placeholder="Ej: Ventas, Finanzas, Operaciones..."
+                                       required>
+                                <div class="help-text">Clasifica el tipo de reporte para facilitar la búsqueda</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nombre">
+                                    <i class="fas fa-file-alt"></i>
+                                    Nombre del Reporte:
+                                </label>
+                                <input type="text" 
+                                       id="nombre" 
+                                       name="nombre" 
+                                       class="form-control" 
+                                       placeholder="Nombre descriptivo del reporte..."
+                                       required>
+                                <div class="help-text">Nombre claro y descriptivo del dashboard</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="descripcion">
+                                <i class="fas fa-align-left"></i>
+                                Descripción:
+                            </label>
+                            <textarea id="descripcion" 
+                                      name="descripcion" 
+                                      class="form-control textarea-large" 
+                                      placeholder="Describe los datos, métricas y funcionalidades principales de este reporte PowerBI..."
+                                      rows="4"
+                                      required></textarea>
+                            <div class="help-text">Detalla qué información muestra el reporte y para qué se utiliza</div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="fas fa-link"></i>
+                            Configuración de Acceso
+                        </h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    URL del Reporte:
+                                </label>
+                                <input type="url" 
+                                       id="link" 
+                                       name="link" 
+                                       class="form-control" 
+                                       placeholder="https://app.powerbi.com/groups/..."
+                                       required>
+                                <div class="help-text">Enlace directo al dashboard de PowerBI</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="vigencia">
+                                    <i class="fas fa-calendar-check"></i>
+                                    Estado de Vigencia:
+                                </label>
+                                <select id="vigencia" name="vigencia" class="form-control" required>
+                                    <option value="">Selecciona el estado...</option>
+                                    <option value="Activo">🟢 Activo</option>
+                                    <option value="Inactivo">🔴 Inactivo</option>
+                                    <option value="En Desarrollo">🟡 En Desarrollo</option>
+                                    <option value="Mantenimiento">🟠 En Mantenimiento</option>
+                                </select>
+                                <div class="help-text">Define si el reporte está disponible para su uso</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i>
+                        Crear Reporte PowerBI
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Validación en tiempo real del URL
+        document.getElementById('link').addEventListener('input', function(e) {
+            const url = e.target.value;
+            const isValid = url.startsWith('https://') || url.startsWith('http://');
+            
+            if (url && !isValid) {
+                e.target.style.borderColor = '#dc3545';
+            } else {
+                e.target.style.borderColor = '#28a745';
+            }
+        });
+
+        // Auto-mayúscula para el nombre
+        document.getElementById('nombre').addEventListener('input', function(e) {
+            const words = e.target.value.split(' ');
+            const capitalized = words.map(word => 
+                word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+            ).join(' ');
+            e.target.value = capitalized;
+        });
+    </script>
+</body>
+</html>

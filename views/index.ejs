@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSA - PowerBi Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fffe 0%, #e8f5e8 50%, #d4edda 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: #2d5a4a;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(40, 167, 69, 0.1);
+            margin: 30px auto;
+            max-width: 1200px;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(40, 167, 69, 0.1);
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #2d5a4a 0%, #1e7e34 50%, #28a745 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(30px, -30px) rotate(180deg); }
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+        }
+
+        .admin-controls {
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%);
+            border-bottom: 1px solid rgba(40, 167, 69, 0.1);
+        }
+
+        .admin-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .modern-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .modern-btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary-modern {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-primary-modern:hover {
+            background: linear-gradient(135deg, #20c997, #17a2b8);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-secondary-modern {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+            color: white;
+        }
+
+        .btn-secondary-modern:hover {
+            background: linear-gradient(135deg, #138496, #117a8b);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(23, 162, 184, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .table-section {
+            padding: 30px;
+        }
+
+        .custom-table {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: none;
+        }
+
+        .custom-table thead {
+            background: linear-gradient(135deg, #2d5a4a, #1e7e34);
+        }
+
+        .custom-table thead th {
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 20px 15px;
+            border: none;
+            text-align: center;
+        }
+
+        .custom-table tbody tr {
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .custom-table tbody tr:hover {
+            background: linear-gradient(135deg, #f8fff8, #e8f5e8);
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.1);
+        }
+
+        .custom-table tbody td {
+            padding: 18px 15px;
+            border: none;
+            border-bottom: 1px solid rgba(40, 167, 69, 0.1);
+            vertical-align: middle;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .category-badge {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        .link-btn {
+            background: linear-gradient(135deg, #17a2b8, #138496);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+        }
+
+        .link-btn:hover {
+            background: linear-gradient(135deg, #138496, #117a8b);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(23, 162, 184, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #ffc107, #e0a800);
+            color: #2d5a4a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(255, 193, 7, 0.3);
+        }
+
+        .edit-btn:hover {
+            background: linear-gradient(135deg, #e0a800, #d39e00);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+            color: #2d5a4a;
+            text-decoration: none;
+        }
+
+        .vigencia-active {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .vigencia-inactive {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .admin-buttons {
+                justify-content: center;
+            }
+            
+            .modern-btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .custom-table {
+                font-size: 0.85rem;
+            }
+            
+            .custom-table thead th,
+            .custom-table tbody td {
+                padding: 12px 8px;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/banner', { showBackButton: false, loggedIn: true }) %>
+    
+    <div class="main-container fade-in">
+        <div class="header-section">
+            <h1 class="main-title">
+                <i class="fas fa-chart-bar"></i>
+                Dashboard PowerBI
+            </h1>
+            <p class="subtitle">Centro de control y gestión de reportes analíticos</p>
+        </div>
+        
+        <% if (isAdmin) { %>
+            <div class="admin-controls">
+                <div class="admin-buttons">
+                    <a href="/new" class="modern-btn btn-primary-modern">
+                        <i class="fas fa-plus-circle"></i>
+                        Agregar Nuevo
+                    </a>
+                    <a href="/admin_roles" class="modern-btn btn-secondary-modern">
+                        <i class="fas fa-users-cog"></i>
+                        Gestionar Usuarios
+                    </a>
+                </div>
+            </div>
+        <% } %>
+        
+        <div class="table-section">
+            <% if (data && data.length > 0) { %>
+                <div class="table-responsive">
+                    <table class="table custom-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-tag"></i> Categoría</th>
+                                <th><i class="fas fa-file-alt"></i> Nombre</th>
+                                <th><i class="fas fa-info-circle"></i> Descripción</th>
+                                <th><i class="fas fa-external-link-alt"></i> Acceso</th>
+                                <th><i class="fas fa-calendar-check"></i> Vigencia</th>
+                                <% if (isAdmin) { %>
+                                    <th><i class="fas fa-cogs"></i> Acciones</th>
+                                <% } %>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% data.forEach(item => { %>
+                                <tr>
+                                    <td>
+                                        <span class="category-badge">
+                                            <%= item.categoria %>
+                                        </span>
+                                    </td>
+                                    <td style="font-weight: 600; color: #2d5a4a;">
+                                        <%= item.nombre %>
+                                    </td>
+                                    <td style="max-width: 300px; text-align: left;">
+                                        <%= item.descripcion %>
+                                    </td>
+                                    <td>
+                                        <a href="<%= item.link %>" class="link-btn" target="_blank">
+                                            <i class="fas fa-external-link-alt"></i>
+                                            Abrir Reporte
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <span class="<%= item.vigencia === 'Activo' ? 'vigencia-active' : 'vigencia-inactive' %>">
+                                            <i class="fas fa-<%= item.vigencia === 'Activo' ? 'check-circle' : 'times-circle' %>"></i>
+                                            <%= item.vigencia %>
+                                        </span>
+                                    </td>
+                                    <% if (isAdmin) { %>
+                                        <td>
+                                            <a href="/edit/<%= item.id %>" class="edit-btn">
+                                                <i class="fas fa-edit"></i>
+                                                Editar
+                                            </a>
+                                        </td>
+                                    <% } %>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="empty-state">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>No hay reportes disponibles</h3>
+                    <p>Aún no se han agregado reportes de PowerBI al sistema.</p>
+                    <% if (isAdmin) { %>
+                        <a href="/new" class="modern-btn btn-primary-modern" style="margin-top: 20px;">
+                            <i class="fas fa-plus-circle"></i>
+                            Agregar Primer Reporte
+                        </a>
+                    <% } %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

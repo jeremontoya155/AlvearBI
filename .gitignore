@@ -1,0 +1,36 @@
+# Variables de entorno - IMPORTANTE PROTEGER
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Dependencias
+/node_modules
+package-lock.json
+
+# Base de datos local (ya no se necesita con PostgreSQL)
+database.db
+usuarios.db
+usuarios.json
+database copy.db
+data.js
+borrasusuarios.js
+# Archivos obsoletos
+borrarusuarios.js
+user.js
+usuarios.js
+usuariosdos.js
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+README_SISTEMA_COMPLETO.md
+GUIA_DEPLYMENT.md
+INSTRUCCIONES_LOGO.md
+GUIA_DEPLOYMENT.md
+MIGRACION_POSTGRESQL.md
